@@ -41,10 +41,17 @@ const Scene = (() => {
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(30, 1.6, 0.1, 100);
   camera.position.set(-2.6, 13.5, 14.5);
-  const controls = new T.OrbitControls(camera, renderer.domElement);
-  controls.target.set(0, 0, 0.4);
-  Object.assign(controls, { enableZoom: false, enablePan: false, enableDamping: true, dampingFactor: .08,
-    minPolarAngle: .45, maxPolarAngle: 1.1, minAzimuthAngle: -.9, maxAzimuthAngle: .9, rotateSpeed: .6 });
+  camera.lookAt(0, 0, 0.4);
+  // drag-to-rotate is an optional add-on that loads in the background; the scene never waits for it
+  let controls = null;
+  const attachControls = () => {
+    if (controls || !T.OrbitControls) return;
+    controls = new T.OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 0, 0.4);
+    Object.assign(controls, { enableZoom: false, enablePan: false, enableDamping: true, dampingFactor: .08,
+      minPolarAngle: .45, maxPolarAngle: 1.1, minAzimuthAngle: -.9, maxAzimuthAngle: .9, rotateSpeed: .6 });
+  };
+  attachControls(); addEventListener('rudi:orbit', attachControls);
 
   const hemi = new T.HemisphereLight(0x9fb0c4, 0x0a0c0f, .16);
   scene.add(hemi);
@@ -220,7 +227,7 @@ const Scene = (() => {
         g.m.scale.setScalar(1 + g.t * 6); g.m.material.opacity = Math.max(0, .9 - g.t * 1.1);
         if (g.t > .85) { house.remove(g.m); g.m.geometry.dispose(); rings.splice(i, 1); }
       }
-      controls.update();
+      if (controls) controls.update();
       renderer.render(scene, camera);
       // project labels
       const w2 = host.clientWidth / 2, h2 = host.clientHeight / 2, v = new T.Vector3();
