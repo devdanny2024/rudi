@@ -13,7 +13,7 @@
 .auth-tabs button { min-height: 40px; border: 0; border-radius: 10px; background: none; color: var(--muted); font-weight: 700; cursor: pointer; }
 .auth-tabs button.active { color: var(--ink); background: var(--white); }
 .auth-card .primary { margin-top: 18px; }
-.form-error { min-height: 1.2em; margin: 10px 0 0; color: #b42318; font-size: .82rem; font-weight: 700; }
+.form-error { min-height: 1.2em; margin: 10px 0 0; color: var(--error); font-size: .82rem; font-weight: 700; }
 .full { width: 100%; }
 .button-link { display: grid; place-items: center; margin-bottom: 10px; }
 
@@ -26,7 +26,7 @@
 .account-menu button { margin-top: 10px; min-height: 40px; border: 1px solid var(--line); border-radius: 10px; background: none; font-weight: 700; cursor: pointer; }
 
 /* top bar */
-.system-pill.down span { background: #d92d20; box-shadow: 0 0 0 5px rgba(217,45,32,.12); }
+.system-pill.down span { background: var(--error); box-shadow: 0 0 0 5px rgba(194,50,31,.12); }
 .top-actions { position: relative; }
 .bell { position: relative; }
 .bell i { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
@@ -44,14 +44,14 @@
 .thread .chat-line.me { flex-direction: row-reverse; }
 .thread .chat-line.me span { color: var(--white); background: #2c3138; }
 .thread .chat-line.me p { padding: 8px 12px; border-radius: 12px; background: #1d2127; }
-.thread .chat-line p em { display: inline-block; margin-left: 8px; color: #8d948a; font-size: .72rem; font-style: normal; }
-.thread .typing p { color: #8d948a; }
+.thread .chat-line p em { display: inline-block; margin-left: 8px; color: var(--slate-light); font-size: .72rem; font-style: normal; }
+.thread .typing p { color: var(--slate-light); }
 .confirm-bar { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: 14px; color: var(--ink); background: var(--home-glow, #ffb86b); font-weight: 700; }
 .confirm-bar span { flex: 1; }
 .confirm-bar button { min-height: 36px; padding: 0 16px; }
 .confirm-bar .secondary { border-color: var(--ink); }
 .suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.suggestions button { padding: 6px 11px; border: 1px solid #353a41; border-radius: 999px; color: #c9cec6; background: none; font-size: .78rem; cursor: pointer; }
+.suggestions button { padding: 6px 11px; border: 1px solid #252B31; border-radius: 999px; color: var(--paper); background: none; font-size: .78rem; cursor: pointer; }
 .suggestions button:hover { color: var(--ink); background: var(--lime); border-color: var(--lime); }
 
 /* devices */
@@ -102,7 +102,7 @@
 
 /* connections */
 .channel-logo.local { color: var(--ink); background: var(--lime); }
-.channel-logo.tuya { color: #4a2400; background: #ffb86b; }
+.channel-logo.tuya { color: var(--ink); background: var(--amber); }
 .connection-card .full { margin-top: auto; }
 .connection-card .inline-form { margin-top: auto; }
 .pair-code.small { font-size: .82rem; letter-spacing: 0; overflow-wrap: anywhere; text-align: left; }
@@ -112,7 +112,7 @@
 /* toast */
 .toast { position: fixed; left: 50%; bottom: 26px; z-index: 60; max-width: min(520px, 90vw); padding: 13px 18px; border-radius: 14px; color: var(--white); background: var(--ink); font-size: .88rem; font-weight: 700; opacity: 0; transform: translate(-50%, 12px); pointer-events: none; transition: .25s; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
-.toast.bad { background: #b42318; }
+.toast.bad { background: var(--error); }
 
 @media (max-width: 760px) {
   .form-grid { grid-template-columns: 1fr; }

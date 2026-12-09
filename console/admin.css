@@ -1,4 +1,4 @@
-:root { --ink:#0A0C0F; --cloud:#F5F7F2; --slate:#66707A; --glow:#FFB86B; --lime:#B9FF45; --white:#fff; --line:#DFE3DC; --soft:#ECEFE9; --red:#B3321F; }
+:root { --ink:#0A0C0F; --cloud:#F5F7F2; --slate:#66707A; --glow:#FFB86B; --lime:#B9FF45; --white:#fff; --line:#DCE0D8; --soft:#ECEFE9; --red:#C2321F; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { font: 15px/1.45 Arial, Helvetica, sans-serif; background: var(--cloud); color: var(--ink); }
@@ -12,12 +12,10 @@ h3 { font-size: 15px; margin: 0 0 8px; }
 .err { color: var(--red); min-height: 1.3em; margin: 6px 0; }
 [hidden] { display: none !important; }
 
-.mark { display: inline-block; width: 28px; height: 28px; border-radius: 8px; background: var(--ink); position: relative; flex: none; }
-.mark::after { content: ""; position: absolute; left: 8px; top: 9px; width: 12px; height: 10px; border-radius: 4px; background: var(--lime); }
+.mark { display: block; width: 28px; height: 28px; flex: none; }
 
 .login { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
 .login-card { width: 100%; max-width: 380px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: grid; gap: 12px; }
-.login-card .mark { background: var(--ink); }
 label { display: grid; gap: 4px; font-size: 13px; color: var(--slate); }
 input, select, textarea { padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--white); color: var(--ink); min-width: 0; }
 input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; box-shadow: 0 0 0 4px var(--lime); }
@@ -35,8 +33,6 @@ textarea { min-height: 150px; resize: vertical; font-family: inherit; line-heigh
 .shell { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
 .side { background: var(--ink); color: var(--cloud); padding: 22px 14px; display: flex; flex-direction: column; gap: 22px; position: sticky; top: 0; height: 100vh; }
 .side .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; padding: 0 8px; }
-.side .mark { background: var(--lime); }
-.side .mark::after { background: var(--ink); }
 .side nav { display: grid; gap: 2px; }
 .side nav a { padding: 10px 12px; border-radius: 9px; text-decoration: none; color: #C8CEC5; border-left: 3px solid transparent; }
 .side nav a:hover { background: #151a20; color: var(--cloud); }

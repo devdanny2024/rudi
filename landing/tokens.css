@@ -1,0 +1,20 @@
+/* Rudi identity tokens v1.0 (2026-12-09). Drop into the landing page and console; see IDENTITY.md. */
+:root {
+  --ink: #0A0C0F; --ink-2: #14181D; --cloud: #F5F7F2; --lime: #B9FF45; --glow: #FFB86B;
+  --slate: #66707A; --slate-light: #9AA3AC; --line: #DCE0D8; --line-dark: #252B31;
+  --success: #16704C; --error: #C2321F;
+  --bg: var(--cloud); --surface: #FFFFFF; --text: var(--ink); --text-2: var(--slate); --border: var(--line);
+
+  --font: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif;
+  --fs-display: clamp(56px, 9vw, 120px); --fs-h1: 44px; --fs-h2: 28px; --fs-h3: 20px; --fs-body: 16px; --fs-small: 13px; --fs-label: 12px;
+
+  --ease-quick: cubic-bezier(.2, 0, 0, 1); --ease: cubic-bezier(.2, .8, .2, 1); --ease-brand: cubic-bezier(.65, 0, .35, 1);
+  --t-quick: 120ms; --t-standard: 240ms; --t-calm: 480ms; --t-brand: 1000ms;
+}
+.theme-ink, [data-theme="dark"] {
+  --bg: var(--ink); --surface: var(--ink-2); --text: var(--cloud); --text-2: var(--slate-light); --border: var(--line-dark);
+  --success: #3BC488; --error: #FF7A66;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-standard: 120ms; --t-calm: 120ms; --t-brand: 120ms; }
+}
