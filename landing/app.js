@@ -36,7 +36,7 @@ const buildScene = () => {
   const host = $('#scene3d');
   const api = { update() {}, ripple() {}, ok: false };
   if (!window.THREE) {
-    host.insertAdjacentHTML('beforeend', '<p class="no3d">The 3D home needs a network connection to load. The chat still works.</p>');
+    host.insertAdjacentHTML('beforeend', '<img class="still3d" src="assets/home-still.jpg" alt="The demo apartment from above, with the living room, kitchen, office and entry lights on." width="1400" height="919"><p class="no3d">A still of the home. This browser can\'t show it in 3D, but the chat works.</p>'); host.classList.add('is-still');
     return api;
   }
   const T = THREE, S = 1 / 40;
@@ -264,7 +264,7 @@ const Scene = (() => {
     console.error('3D scene unavailable:', err);
     const host = $('#scene3d');
     host.querySelectorAll('canvas').forEach(c => c.remove());
-    host.insertAdjacentHTML('beforeend', '<p class="no3d">This browser can\'t show the 3D home. The chat still works.</p>');
+    host.insertAdjacentHTML('beforeend', '<img class="still3d" src="assets/home-still.jpg" alt="The demo apartment from above, with the living room, kitchen, office and entry lights on." width="1400" height="919"><p class="no3d">A still of the home. This browser can\'t show it in 3D, but the chat works.</p>'); host.classList.add('is-still');
     return { update() {}, ripple() {}, ok: false };
   }
 })();
