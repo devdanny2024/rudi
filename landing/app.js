@@ -1,4 +1,14 @@
 /* Rudi landing: live 3D home + conversational demo */
+/* ?debug shows script errors on the page, for diagnosing a browser we can't see */
+if (/[?&]debug\b/.test(location.search)) {
+  const box = document.createElement('pre');
+  box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;max-height:40vh;overflow:auto;margin:0;padding:10px 12px;background:#C2321F;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;border-radius:8px';
+  const show = m => { if (!box.isConnected) document.body.append(box); box.textContent += m + '\n'; };
+  addEventListener('error', e => show('Error: ' + (e.message || e.target?.src || e.target?.href || 'resource failed') + (e.filename ? ' @ ' + e.filename.split('/').pop() + ':' + e.lineno : '')), true);
+  addEventListener('unhandledrejection', e => show('Promise: ' + (e.reason?.stack || e.reason)));
+  const ce = console.error; console.error = (...a) => { show(a.map(x => x?.stack || String(x)).join(' ')); ce(...a); };
+  addEventListener('load', () => show('Loaded. WebGL: ' + (() => { try { return !!document.createElement('canvas').getContext('webgl'); } catch { return false; } })() + ', THREE: ' + !!window.THREE + ', UA: ' + navigator.userAgent));
+}
 (() => {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -22,7 +32,7 @@ const state = {
 };
 
 /* ---------------- 3D scene ---------------- */
-const Scene = (() => {
+const buildScene = () => {
   const host = $('#scene3d');
   const api = { update() {}, ripple() {}, ok: false };
   if (!window.THREE) {
@@ -246,6 +256,17 @@ const Scene = (() => {
   api.ok = true;
   drawThermo(); loop();
   return api;
+};
+// The 3D home is a bonus: if this browser can't run it (WebGL off, GPU blocked), the chat and everything else still work.
+const Scene = (() => {
+  try { return buildScene(); }
+  catch (err) {
+    console.error('3D scene unavailable:', err);
+    const host = $('#scene3d');
+    host.querySelectorAll('canvas').forEach(c => c.remove());
+    host.insertAdjacentHTML('beforeend', '<p class="no3d">This browser can\'t show the 3D home. The chat still works.</p>');
+    return { update() {}, ripple() {}, ok: false };
+  }
 })();
 
 /* ---------------- status pills + history ---------------- */
@@ -850,7 +871,8 @@ function breathAt(t) { // 0 = empty lungs, 1 = full; eased like a real breath
 const fields = [];
 window.rudiBreathe = (clientX, clientY, strength = 1) => fields.forEach(f => f.exhale(clientX, clientY, strength));
 
-function cellField(host, { size = 44, fade = false, origin = () => [.5, .55] } = {}) {
+function cellField(...args) { try { return cellFieldImpl(...args); } catch (err) { console.error('Background animation unavailable:', err); } }
+function cellFieldImpl(host, { size = 44, fade = false, origin = () => [.5, .55] } = {}) {
   if (!host) return;
   const cv = document.createElement('canvas');
   cv.className = 'cells' + (fade ? ' cells-fade' : ''); cv.setAttribute('aria-hidden', 'true');
