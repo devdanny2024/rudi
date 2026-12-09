@@ -1,0 +1,24 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.vercel/
+.DS_Store
+*.db
+*.db-*
+data/
+# personal data from the lead finder
+growth/leads*.csv
+growth/leads*.json
+growth/state/
+growth/cache/
+*.log
+# rendered media
+film/*.mp4
+film/score.wav
+film/hosts-film/*.mp4
+landing/waitlist-*.csv
+console/.original/
+
+# private marketing context (prices, positioning)
+.agents/

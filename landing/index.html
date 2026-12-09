@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rudi: text your home</title>
+<meta name="description" content="Rudi connects the smart devices in your home and gives you one simple way to control them: a conversation.">
+<meta name="theme-color" content="#0A0C0F">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Rudi home">
+    <svg class="mark" viewBox="0 0 136 136" aria-hidden="true"><rect width="136" height="136" rx="36" fill="#B9FF45"/><rect x="34" y="33" width="70" height="57" rx="16" fill="#0A0C0F"/><rect x="46" y="78" width="18" height="18" fill="#0A0C0F"/><circle class="eye" cx="58" cy="60" r="5.5" fill="#B9FF45"/><circle class="eye" cx="80" cy="60" r="5.5" fill="#B9FF45"/></svg>
+    <span>rudi</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#hosts">For hosts</a>
+    <a href="#trust">Trust</a>
+    <a href="#offers">Offers</a>
+    <a href="/app/">Console</a>
+  </nav>
+  <a class="btn btn-lime btn-sm magnetic" href="#join">Join the pilot</a>
+</header>
+
+<main id="main">
+
+<!-- HERO: the product is the hero -->
+<section class="hero" id="top">
+  <div class="hero-head">
+    <h1 class="display" aria-label="Text your home.">
+      <span class="line"><span class="word">Text</span> <span class="word">your</span></span>
+      <span class="line"><span class="word">home</span><span class="dot" aria-hidden="true"></span></span>
+    </h1>
+    <div class="hero-side">
+      <p class="lede">Rudi connects the smart devices in your home and gives you one simple way to control them: a conversation.</p>
+      <p class="hint">This apartment is live. Text it from the Rudi app, WhatsApp or Telegram, or tap a room to switch its lights yourself.</p>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="plan-wrap">
+      <div class="plan-bar" aria-live="polite">
+        <span class="pill" id="pill-lights"><i></i><b>4</b> lights on</span>
+        <span class="pill" id="pill-temp"><i></i><b>21°</b> climate</span>
+        <span class="pill" id="pill-door"><i></i>Door <b>unlocked</b></span>
+      </div>
+      <div class="scene3d" id="scene3d" role="group" aria-label="3D model of a demo apartment. Each room label is a button that switches its lights.">
+        <div class="labels" id="labels"></div>
+        <p class="drag-hint" id="drag-hint">Drag to look around</p>
+      </div>
+      <ol class="log" id="log" aria-label="Activity history"></ol>
+    </div>
+
+    <div class="chat" id="chat" data-skin="rudi" aria-label="Chat with Rudi">
+      <div class="channels" role="tablist" aria-label="Where you text Rudi">
+        <button role="tab" aria-selected="true" data-skin="rudi"><i></i>Rudi app</button>
+        <button role="tab" aria-selected="false" data-skin="whatsapp"><i></i>WhatsApp</button>
+        <button role="tab" aria-selected="false" data-skin="telegram"><i></i>Telegram</button>
+      </div>
+      <div class="chat-head">
+        <svg class="mark sm" viewBox="0 0 136 136" aria-hidden="true"><rect width="136" height="136" rx="36" fill="#B9FF45"/><rect x="34" y="33" width="70" height="57" rx="16" fill="#0A0C0F"/><rect x="46" y="78" width="18" height="18" fill="#0A0C0F"/><circle class="eye" cx="58" cy="60" r="5.5" fill="#B9FF45"/><circle class="eye" cx="80" cy="60" r="5.5" fill="#B9FF45"/></svg>
+        <div><strong id="chat-name">Rudi</strong><span id="chat-status">Connected to 11 devices</span></div>
+      </div>
+      <div class="thread" id="thread" role="log" aria-live="polite"></div>
+      <div class="suggest" id="suggest" aria-label="Suggested requests"></div>
+      <form class="composer" id="composer" autocomplete="off">
+        <label for="say" class="sr">Message Rudi</label>
+        <input id="say" name="say" type="text" placeholder="Hey, Rudi..." maxlength="140">
+        <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Six devices converge into a single conversation -->
+<section class="apps" id="how" aria-labelledby="apps-title">
+  <div class="apps-pin wrap">
+    <div class="apps-copy">
+      <h2 id="apps-title">Six devices.<br><span>One chat.</span></h2>
+      <p>Text Rudi in the app, on WhatsApp or on Telegram. One message can control several compatible devices at once.</p>
+      <div class="story-step" aria-hidden="true"><i></i><span>01 &nbsp; Your connected devices</span></div>
+    </div>
+    <div class="device-story">
+      <div class="device-map" aria-hidden="true">
+        <svg class="device-links" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M25 17 L50 50"/><path d="M75 17 L50 50"/><path d="M10 50 L50 50"/><path d="M90 50 L50 50"/><path d="M25 83 L50 50"/><path d="M75 83 L50 50"/></svg>
+        <div class="device-node" style="--x:25%;--y:17%"><svg viewBox="0 0 40 40"><path d="M20 7a9 9 0 0 0-5 16.5V27h10v-3.5A9 9 0 0 0 20 7zM16 31h8M17 34h6"/></svg>Lights</div>
+<div class="device-node" style="--x:75%;--y:17%"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12"/><path d="M20 20l5-6"/></svg>Thermostat</div>
+<div class="device-node" style="--x:10%;--y:50%"><svg viewBox="0 0 40 40"><rect x="11" y="18" width="18" height="14" rx="3"/><path d="M15 18v-4a5 5 0 0 1 10 0v4"/></svg>Door lock</div>
+<div class="device-node" style="--x:90%;--y:50%"><svg viewBox="0 0 40 40"><rect x="8" y="13" width="18" height="14" rx="3"/><path d="M26 18l7-4v12l-7-4"/></svg>Camera</div>
+<div class="device-node" style="--x:25%;--y:83%"><svg viewBox="0 0 40 40"><rect x="10" y="10" width="20" height="20" rx="6"/><path d="M17 17v4M23 17v4"/></svg>Plugs</div>
+<div class="device-node" style="--x:75%;--y:83%"><svg viewBox="0 0 40 40"><path d="M10 16h6l7-6v20l-7-6h-6z"/><path d="M27 15a7 7 0 0 1 0 10"/></svg>Speaker</div>
+
+      </div>
+      <div class="device-thread" role="group" aria-label="Example conversation">
+        <div class="device-head">Rudi</div>
+        <p class="device-request">Hey Rudi, I’m going to bed. Turn off the living room lights, lock the front door and set the bedroom AC to 23°.</p>
+        <div class="device-reveal"><div><div class="device-result"><p>All set. Sleep well!</p><ul><li><svg viewBox="0 0 40 40"><path d="M20 7a9 9 0 0 0-5 16.5V27h10v-3.5A9 9 0 0 0 20 7zM16 31h8M17 34h6"/></svg>Living room lights<strong>Off</strong></li><li><svg viewBox="0 0 40 40"><rect x="11" y="18" width="18" height="14" rx="3"/><path d="M15 18v-4a5 5 0 0 1 10 0v4"/></svg>Front door<strong>Locked</strong></li><li><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12"/><path d="M20 20l5-6"/></svg>Bedroom AC<strong>23°C</strong></li></ul></div></div></div>
+      </div>
+      <img class="device-mark" src="assets/mark.svg" alt="" width="88" height="88">
+    </div>
+  </div>
+</section>
+
+<!-- ONE NEED / ONE REQUEST / ONE RESULT -->
+<section class="scenes" aria-labelledby="scenes-title">
+  <div class="wrap">
+    <h2 id="scenes-title">One request can run a whole scene.</h2>
+    <p class="section-lede">Pick a moment. Rudi turns one sentence into every change it needs.</p>
+    <div class="scene-ui">
+      <div class="scene-list" role="tablist" aria-label="Moments">
+        <button role="tab" aria-selected="true" data-scene="leave">Leaving home</button>
+        <button role="tab" aria-selected="false" data-scene="movie">Movie night</button>
+        <button role="tab" aria-selected="false" data-scene="cold">A cold evening</button>
+        <button role="tab" aria-selected="false" data-scene="night">Bedtime</button>
+      </div>
+      <div class="scene-panel" role="tabpanel" id="scene-panel">
+        <div class="col"><h3>The need</h3><p id="sc-need"></p></div>
+        <div class="col"><h3>The request</h3><p class="req" id="sc-req"></p></div>
+        <div class="col"><h3>The result</h3><ul id="sc-res"></ul></div>
+        <button class="btn btn-ghost" id="sc-try">Send it to the demo apartment</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOSTS: guest stay without staff -->
+<section class="hosts" id="hosts" aria-labelledby="hosts-title">
+  <div class="wrap">
+    <div class="hosts-head">
+      <h2 id="hosts-title">Run a short-let without sending anyone to the door.</h2>
+      <p class="section-lede">Guests check themselves in and out. Rudi switches the apartment off when they leave, tells your cleaner it’s free, and lets you know when it’s ready for the next booking.</p>
+    </div>
+
+    <ol class="stay-steps" id="stay-steps" aria-label="One guest stay">
+      <li><button type="button" data-step="0"><span class="n">1</span><span><b>Check in</b><small>Friday, 14:00</small></span></button></li>
+      <li><button type="button" data-step="1"><span class="n">2</span><span><b>Check out</b><small>Monday, 10:42</small></span></button></li>
+      <li><button type="button" data-step="2"><span class="n">3</span><span><b>Cleaning</b><small>Monday, 11:20</small></span></button></li>
+      <li><button type="button" data-step="3"><span class="n">4</span><span><b>Ready for the next guest</b><small>Monday, 12:35</small></span></button></li>
+    </ol>
+
+    <div class="stay">
+      <aside class="unit" aria-live="polite">
+        <div class="unit-top">
+          <div><strong>Apartment 4B</strong><span id="u-clock">Friday 13:58</span></div>
+          <span class="stage" id="u-stage" data-s="idle">Waiting for guest</span>
+        </div>
+        <ul class="unit-grid">
+          <li id="u-door"><span>Front door</span><b>Locked</b></li>
+          <li id="u-lights"><span>Lights</span><b>Off</b></li>
+          <li id="u-ac"><span>Air conditioning</span><b>Off</b></li>
+          <li id="u-guest"><span>Guest door code</span><b>Sent, starts 14:00</b></li>
+          <li id="u-clean"><span>Cleaner access</span><b>Not needed yet</b></li>
+          <li id="u-next"><span>Next booking</span><b>Amaka, Fri to Mon</b></li>
+        </ul>
+        <div class="trips"><span class="big" id="u-trips">0</span><span>trips by staff to the apartment this stay</span></div>
+        <button class="btn btn-lime" type="button" id="stay-play">Play the whole stay</button>
+      </aside>
+
+      <div class="threads">
+        <div class="thread-tabs" role="tablist" aria-label="Conversations">
+          <button role="tab" aria-selected="true" data-t="guest">Guest<i></i></button>
+          <button role="tab" aria-selected="false" data-t="cleaner">Cleaner<i></i></button>
+          <button role="tab" aria-selected="false" data-t="owner">You, the owner<i></i></button>
+        </div>
+        <section class="tp active" data-t="guest" aria-label="Guest on WhatsApp">
+          <header><b>Amaka</b><span>Guest, texting Rudi on WhatsApp</span></header>
+          <div class="tp-body"></div>
+        </section>
+        <section class="tp" data-t="cleaner" aria-label="Cleaner on WhatsApp">
+          <header><b>Tobi</b><span>Cleaner, texting Rudi on WhatsApp</span></header>
+          <div class="tp-body"></div>
+        </section>
+        <section class="tp owner" data-t="owner" aria-label="Owner in the Rudi app">
+          <header><b>You</b><span>Owner, in the Rudi app</span></header>
+          <div class="tp-body"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust" id="trust" aria-labelledby="trust-title">
+  <div class="wrap trust-grid">
+    <div class="trust-head">
+      <h2 id="trust-title">Trust should feel as considered as the interface.</h2>
+      <p>A home is not a gadget. Rudi is built so you always know who can do what, and nothing sensitive happens without you.</p>
+    </div>
+    <dl class="trust-list">
+      <div class="t-row">
+        <dt>Permissions</dt>
+        <dd><p>See access by resident, room and device.</p>
+          <div class="mini perm"><span>Ada</span><span class="on">Every room</span><span>Tunde</span><span class="on">Bedroom</span><span class="off">Front door</span></div></dd>
+      </div>
+      <div class="t-row">
+        <dt>Confirmation</dt>
+        <dd><p>Rudi asks before locks, gates, alarms, purchases and other sensitive actions.</p>
+          <div class="mini confirm"><span class="q">Unlock the front door?</span><span class="y">Confirm</span><span class="n">Cancel</span></div></dd>
+      </div>
+      <div class="t-row">
+        <dt>History</dt>
+        <dd><p>Every action is recorded, with a fast manual override in every room.</p>
+          <div class="mini hist"><span>19:42</span> Rudi turned the kitchen lights off<br><span>19:43</span> You switched them back on</div></dd>
+      </div>
+      <div class="t-row">
+        <dt>Privacy</dt>
+        <dd><p>A plain statement of what Rudi stores and how long it keeps it.</p></dd>
+      </div>
+      <div class="t-row">
+        <dt>Resilience</dt>
+        <dd><p>A clear account of what keeps working when the internet connection is down.</p></dd>
+      </div>
+      <div class="t-row">
+        <dt>Language</dt>
+        <dd><p>Tested across accents, phrasing and the words your household actually uses.</p>
+          <div class="mini lang" aria-live="off"><span id="phrase">“Off the light.”</span></div></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section class="offers" id="offers" aria-labelledby="offers-title">
+  <div class="wrap">
+    <h2 id="offers-title">Three ways to start.</h2>
+    <div class="offer-ui">
+      <div class="offer-tabs" role="tablist" aria-label="Who is Rudi for">
+        <button role="tab" aria-selected="true" data-offer="0"><span>I already have smart devices</span></button>
+        <button role="tab" aria-selected="false" data-offer="1"><span>I'm setting up a new home</span></button>
+        <button role="tab" aria-selected="false" data-offer="2"><span>I own or manage apartments</span></button>
+      </div>
+      <article class="offer" role="tabpanel" id="offer">
+        <h3 id="of-name">Rudi Connect</h3>
+        <p class="of-desc" id="of-desc"></p>
+        <ul id="of-steps"></ul>
+        <a class="btn btn-lime magnetic" href="#join" id="of-cta">Start with a compatibility review</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="join" id="join" aria-labelledby="join-title">
+  <div class="wrap join-grid">
+    <div>
+      <h2 id="join-title">What would you ask your home to do first?</h2>
+      <p>The January pilot is small. Tell us about your home and we'll start with a compatibility review of the devices you have.</p>
+    </div>
+    <form class="join-form" id="join-form" novalidate>
+      <label>First request<input name="first" placeholder="Switch everything off when I leave" maxlength="120"></label>
+      <label>Email<input name="email" type="email" placeholder="you@example.com" required autocomplete="email"></label>
+      <fieldset>
+        <legend>I'm joining as</legend>
+        <label class="seg"><input type="radio" name="seg" value="resident" checked><span>A resident</span></label>
+        <label class="seg"><input type="radio" name="seg" value="household"><span>A new household</span></label>
+        <label class="seg"><input type="radio" name="seg" value="property"><span>A property business</span></label>
+      </fieldset>
+      <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
+      <p class="err" id="join-err" role="alert"></p>
+      <button class="btn btn-lime magnetic" type="submit">Join the pilot</button>
+      <div class="joined" id="joined" hidden>
+        <p class="b me" id="joined-q"></p>
+        <p class="b rudi">You're on the list. We'll email you to book a compatibility review.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-big" aria-hidden="true">Hey, Rudi.</p>
+    <div class="foot-row">
+      <span>Every device. One conversation.</span>
+      <span><a href="/app/docs.html">Documentation</a> · <a href="/app/status.html">Status</a> · <a href="/app/">Console</a></span>
+      <span>© 2027 Rudi</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

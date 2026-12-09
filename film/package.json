@@ -1,0 +1,1 @@
+{"name":"rudi-unveil","private":true,"type":"module","scripts":{"render":"node render.mjs"},"dependencies":{"puppeteer-core":"^24.43.1"}}

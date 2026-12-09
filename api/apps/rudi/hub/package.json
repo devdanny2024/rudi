@@ -1,0 +1,11 @@
+{
+  "name": "rudi-hub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Rudi Local: connects a home's Home Assistant to Rudi over an outgoing WebSocket.",
+  "bin": { "rudi-hub": "rudi-hub.mjs" },
+  "scripts": { "start": "node --env-file-if-exists=.env rudi-hub.mjs" },
+  "engines": { "node": ">=22" },
+  "dependencies": { "ws": "^8.23.1" }
+}

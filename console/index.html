@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Set up and manage your Rudi-powered home." />
+    <title>Rudi Home</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="live.css" />
+  </head>
+  <body>
+    <!-- Sign in -->
+    <div class="auth" id="auth" hidden>
+      <div class="auth-card">
+        <a class="brand" href="../" aria-label="Rudi"><span class="brand-mark" aria-hidden="true"><i></i><b></b><b></b></span><span>Rudi</span></a>
+        <h1 id="auth-title">Welcome back.</h1>
+        <p class="muted" id="auth-copy">Sign in to talk to your home.</p>
+        <div class="auth-tabs" role="tablist">
+          <button role="tab" class="active" data-auth="login" aria-selected="true">Sign in</button>
+          <button role="tab" data-auth="signup" aria-selected="false">Create account</button>
+        </div>
+        <form id="auth-form" novalidate>
+          <label class="field-label" id="name-field" hidden>Your name<input name="name" autocomplete="name" placeholder="Amara Obi" /></label>
+          <label class="field-label">Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required /></label>
+          <label class="field-label">Password<input name="password" type="password" autocomplete="current-password" minlength="8" required /></label>
+          <p class="form-error" id="auth-error" role="alert"></p>
+          <button class="primary full" id="auth-submit">Sign in</button>
+        </form>
+        <p class="fine-print" id="auth-note">New accounts get a virtual home to try everything before anything is installed.</p>
+      </div>
+    </div>
+
+    <div class="app-shell" id="app" hidden>
+      <aside class="sidebar" aria-label="Primary navigation">
+        <a class="brand" href="#overview" aria-label="Rudi home">
+          <span class="brand-mark" aria-hidden="true"><i></i><b></b><b></b></span>
+          <span>Rudi</span>
+        </a>
+        <nav>
+          <a class="nav-item active" href="#overview" data-route="overview"><span class="nav-icon">⌂</span>Overview</a>
+          <a class="nav-item" href="#onboarding" data-route="onboarding"><span class="nav-icon">＋</span>Set up a home</a>
+          <a class="nav-item" href="#properties" data-route="properties"><span class="nav-icon">▦</span>Short-lets</a>
+          <a class="nav-item" href="#connections" data-route="connections"><span class="nav-icon">◌</span>Connections</a>
+          <a class="nav-item" href="#plan" data-route="plan"><span class="nav-icon">◫</span>Plan and credits</a>
+          <a class="nav-item" href="status.html"><span class="nav-icon">●</span>Status</a>
+          <a class="nav-item" href="docs.html"><span class="nav-icon">?</span>Documentation</a>
+        </nav>
+        <div class="sidebar-foot">
+          <div class="mini-avatar" id="avatar">R</div>
+          <div><label class="home-switch"><span class="sr-only">Home</span><select id="home-select" aria-label="Choose a home"></select></label><small id="home-plan">Pilot</small></div>
+          <button class="icon-button" id="account-button" aria-label="Account menu" aria-haspopup="true">•••</button>
+          <div class="account-menu" id="account-menu" hidden><strong id="account-name"></strong><small id="account-email"></small><button id="sign-out">Sign out</button></div>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <button class="mobile-menu" aria-label="Open navigation">☰</button>
+          <div class="system-pill" id="system-pill"><span></span>Checking Rudi</div>
+          <div class="top-actions">
+            <span class="preview-tag">Pilot</span>
+            <button class="icon-button bell" id="bell" aria-label="Notifications" aria-haspopup="true">◉<i id="bell-dot" hidden></i></button>
+            <div class="notes" id="notes" hidden><h3>Notifications</h3><div id="notes-list"></div></div>
+          </div>
+        </header>
+
+        <!-- Overview -->
+        <section class="view active" data-view="overview">
+          <div class="page-head">
+            <div><p class="eyebrow" id="today"></p><h1 id="overview-title">Your home is listening.</h1><p id="overview-copy">Control every connected room from one conversation.</p></div>
+            <button class="primary" data-jump="onboarding">Add a home</button>
+          </div>
+
+          <div class="hero-grid">
+            <article class="command-card dark-card chat-card">
+              <div class="card-label"><span class="live-dot"></span>Hey, Rudi</div>
+              <div class="thread" id="thread" aria-live="polite"></div>
+              <div class="confirm-bar" id="confirm-bar" hidden><span id="confirm-text"></span><button class="primary" data-answer="yes">Yes</button><button class="secondary" data-answer="no">No</button></div>
+              <form id="command-form" class="command-box">
+                <input id="command-input" autocomplete="off" aria-label="Message Rudi" placeholder="Turn off the kitchen lights" maxlength="1000" />
+                <button aria-label="Send message">Send</button>
+              </form>
+              <div class="suggestions" id="suggestions">
+                <button>Status</button><button>Kitchen lights off</button><button>Set the AC to 22</button><button>Good night</button>
+              </div>
+            </article>
+
+            <article class="credits-card lime-card">
+              <div class="card-label dark">AI credits</div>
+              <strong class="credit-number" id="credit-number">–</strong>
+              <span id="credit-sub">left on this account</span>
+              <div class="meter"><i id="credit-meter" style="width:0%"></i></div>
+              <div class="credit-foot"><span>Simple commands are free</span><button data-jump="plan">See usage</button></div>
+            </article>
+          </div>
+
+          <div class="metric-grid">
+            <article><span class="metric-icon">⌁</span><div><small>Devices</small><strong id="m-devices">–</strong></div><em id="m-online"></em></article>
+            <article><span class="metric-icon">◌</span><div><small>Message channels</small><strong id="m-channels">–</strong></div><em id="m-channels-note"></em></article>
+            <article><span class="metric-icon">⌂</span><div><small>Control path</small><strong id="m-path">–</strong></div><em id="m-path-note"></em></article>
+            <article><span class="metric-icon">◷</span><div><small>Messages, 30 days</small><strong id="m-turns">–</strong></div><em id="m-turns-note"></em></article>
+          </div>
+
+          <div class="content-grid">
+            <article class="panel rooms-panel">
+              <div class="panel-head"><h2>Devices</h2><span class="muted small" id="devices-note"></span></div>
+              <div class="device-rooms" id="device-rooms"></div>
+            </article>
+
+            <article class="panel progress-panel">
+              <div class="panel-head"><h2>Finish your setup</h2><strong id="progress-count"></strong></div>
+              <div class="progress"><i id="progress-bar" style="width:0%"></i></div>
+              <ul class="checklist" id="checklist"></ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- Set up a home -->
+        <section class="view" data-view="onboarding">
+          <div class="page-head compact"><div><h1>Set up a home.</h1><p>We check what is installed before we connect anything.</p></div><span class="step-count">Step <b id="step-number">1</b> of 4</span></div>
+          <div class="onboarding-layout">
+            <div class="panel onboarding-panel">
+              <div class="setup-step active" data-step="1">
+                <h2>How do you want to start?</h2><p class="section-copy">Pick the option closest to your home. You can change it after the review.</p>
+                <div class="choice-grid offer-choices">
+                  <button data-offer="connect"><span>◉</span><strong>Rudi Connect</strong><small>I already have smart devices. Link them into one conversation.</small></button>
+                  <button data-offer="starter"><span>＋</span><strong>Rudi Starter Kit</strong><small>I’m setting up a new home. Source and install the right devices.</small></button>
+                  <button data-offer="properties"><span>▦</span><strong>Rudi for Properties</strong><small>I own or manage apartments. Guests check in and out by text.</small></button>
+                </div>
+              </div>
+              <div class="setup-step" data-step="2">
+                <h2 id="device-title">What kind of switches are installed?</h2><p class="section-copy" id="device-copy">Choose what you know. If you’re unsure, we inspect the property instead of guessing.</p>
+                <div class="choice-grid protocol-choices">
+                  <button data-protocol="tuya-wifi"><span>◉</span><strong>Tuya Wi‑Fi</strong><small>Usually paired with Smart Life</small></button>
+                  <button data-protocol="zigbee"><span>⌁</span><strong>Zigbee</strong><small>Uses a local hub or coordinator</small></button>
+                  <button data-protocol="mixed"><span>◫</span><strong>Both or mixed</strong><small>Different devices use different paths</small></button>
+                  <button data-protocol="unknown"><span>?</span><strong id="unknown-label">I’m not sure</strong><small id="unknown-copy">Book an on-site inspection</small></button>
+                </div>
+              </div>
+              <div class="setup-step" data-step="3">
+                <h2 id="assessment-title">Remote review</h2><p id="assessment-copy" class="section-copy">Upload model information or clear photos of each switch label and your camera or NVR.</p>
+                <div class="assessment-box"><span>◎</span><div><strong id="assessment-box-title">Remote review included</strong><p id="assessment-box-copy">Your installer reviews this before giving you the final equipment list.</p></div></div>
+                <label class="field-label">Property address<input id="setup-address" maxlength="200" placeholder="Lekki Phase 1, Lagos" /></label>
+                <label class="field-label" id="units-field" hidden>How many units?<input id="setup-units" inputmode="numeric" placeholder="4" /></label>
+                <label class="field-label">Notes for the installer<textarea id="setup-notes" maxlength="2000" placeholder="Tell us how many rooms and switches you have"></textarea></label>
+              </div>
+              <div class="setup-step" data-step="4">
+                <h2>Check your request</h2><p class="section-copy">Nothing is charged at this stage.</p>
+                <div class="summary-list">
+                  <div><span>How you’re starting</span><strong id="summary-offer">Not selected</strong></div>
+                  <div><span>Devices</span><strong id="summary-protocol">Not selected</strong></div>
+                  <div id="inspection-summary"><span>On-site inspection</span><strong>Not needed</strong></div>
+                  <div><span>Pricing</span><strong>Shared with you before anything is charged</strong></div>
+                </div>
+                <div class="notice"><strong>What happens next</strong><p>Your installer confirms the device list, shares the quote, and books a time to install once you agree.</p></div>
+                <p class="form-error" id="setup-error" role="alert"></p>
+              </div>
+              <div class="step-actions"><button id="step-back" class="secondary" disabled>Back</button><button id="step-next" class="primary">Continue</button></div>
+              <div class="requests" id="requests"></div>
+            </div>
+            <aside class="setup-aside dark-card">
+              <h2>One home.<br />Two control paths.</h2>
+              <div class="path"><span>⌁</span><div><strong>Tuya Cloud</strong><p>Works with Wi‑Fi switches you already own.</p></div></div>
+              <div class="path"><span>⌂</span><div><strong>Rudi Local</strong><p>Direct Zigbee control through the hub in your home. Nothing in your home is opened to the internet.</p></div></div>
+              <div class="path"><span>◫</span><div><strong>Hybrid</strong><p>Both paths in the same account. Each device uses the one that suits it.</p></div></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Short-lets -->
+        <section class="view" data-view="properties">
+          <div class="page-head"><div><h1>Run every stay by text.</h1><p>Guests check themselves in and out. Rudi switches the unit off, tells your cleaner it’s free, and tells you when it’s ready.</p></div><button class="primary" id="add-unit">Add a demo unit</button></div>
+
+          <div class="metric-grid stay-metrics">
+            <article><span class="metric-icon">▦</span><div><small>Units</small><strong id="s-units">–</strong></div><em id="s-units-note"></em></article>
+            <article><span class="metric-icon">◷</span><div><small>Guests in now</small><strong id="s-in">–</strong></div><em>Checked in by text</em></article>
+            <article><span class="metric-icon">⌂</span><div><small>Being cleaned</small><strong id="s-cleaning">–</strong></div><em>Cleaner has a code</em></article>
+            <article><span class="metric-icon">✓</span><div><small>Ready</small><strong id="s-ready">–</strong></div><em>For the next guest</em></article>
+          </div>
+
+          <div class="empty-state panel" id="units-empty" hidden>
+            <h2>No units yet.</h2>
+            <p>Add a demo unit to try the whole stay: a guest checks in by text, checks out, your cleaner gets a code and you hear when it’s ready. Real units are added after installation.</p>
+            <button class="primary" id="add-unit-2">Add a demo unit</button>
+          </div>
+
+          <div class="stay-grid" id="stay-grid" hidden>
+            <article class="panel units-panel">
+              <div class="panel-head"><h2>Units</h2></div>
+              <div class="unit-list" role="list" id="unit-list"></div>
+              <h3 class="sub-head">Cleaner for this unit</h3>
+              <div class="cleaner-row">
+                <select id="cleaner-select" aria-label="Cleaner for this unit"></select>
+                <label class="hours">Hours<input id="cleaning-hours" type="number" min="1" max="24" value="4" /></label>
+              </div>
+              <form class="inline-form" id="cleaner-form">
+                <input name="name" placeholder="Cleaner’s name" maxlength="60" required />
+                <input name="phone" placeholder="WhatsApp number" inputmode="tel" maxlength="20" />
+                <button class="secondary">Add</button>
+              </form>
+              <p class="fine-print" id="cleaner-note"></p>
+              <h3 class="sub-head">When a guest checks out</h3>
+              <ul class="rule-list static">
+                <li>Every light, the air conditioning and the TV turn off</li>
+                <li>The front door locks</li>
+                <li>The guest’s door code stops working</li>
+                <li>Your cleaner gets a code for the cleaning window</li>
+                <li>You get a message when the unit is ready</li>
+              </ul>
+            </article>
+
+            <article class="panel stay-panel">
+              <div class="panel-head"><div><h2 id="unit-name">Unit</h2><p class="muted" id="unit-sub"></p></div><span class="status" id="stay-status"></span></div>
+              <ol class="stay-steps" id="stay-steps">
+                <li data-stage="checked_in"><span>1</span><div><strong>Check-in</strong><small>Guest texts their STAY code, then “I’m here”. Door code, lights and AC on.</small></div></li>
+                <li data-stage="cleaning"><span>2</span><div><strong>Check-out</strong><small>Guest texts “check out”, or the time passes. Everything off, door locked, code ended.</small></div></li>
+                <li data-stage="cleaning2"><span>3</span><div><strong>Cleaning</strong><small>Your cleaner gets a code for the cleaning window and texts “start”.</small></div></li>
+                <li data-stage="done"><span>4</span><div><strong>Ready for the next guest</strong><small>Cleaner texts “done”. Code ends, door locks, you get a message.</small></div></li>
+              </ol>
+              <div class="unit-board">
+                <div><span>Front door</span><strong id="b-door">–</strong></div>
+                <div><span>Lights</span><strong id="b-lights">–</strong></div>
+                <div><span>Air conditioning</span><strong id="b-ac">–</strong></div>
+                <div><span>Guest door code</span><strong id="b-guest">–</strong></div>
+                <div><span>Cleaner access</span><strong id="b-cleaner">–</strong></div>
+              </div>
+
+              <div class="booking-box" id="booking-box"></div>
+
+              <form class="booking-form" id="booking-form">
+                <h3>New booking</h3>
+                <div class="form-grid">
+                  <label class="field-label">Guest name<input name="guestName" required maxlength="80" placeholder="Chioma Eze" /></label>
+                  <label class="field-label">Guest phone<input name="guestPhone" maxlength="20" inputmode="tel" placeholder="+234…" /></label>
+                  <label class="field-label">Check-in<input name="checkIn" type="datetime-local" required /></label>
+                  <label class="field-label">Check-out<input name="checkOut" type="datetime-local" required /></label>
+                </div>
+                <p class="form-error" id="booking-error" role="alert"></p>
+                <button class="primary">Create booking</button>
+              </form>
+
+              <div class="sim">
+                <h3>Try it as the guest or the cleaner</h3>
+                <p class="fine-print">These go through exactly the same steps as a WhatsApp or Telegram message.</p>
+                <form class="sim-form" id="sim-form">
+                  <select name="as" aria-label="Text as"><option value="guest">As the guest</option><option value="cleaner">As the cleaner</option></select>
+                  <input name="text" placeholder="I’m here" maxlength="500" required />
+                  <button class="secondary">Send</button>
+                </form>
+              </div>
+              <div class="stay-log" aria-live="polite" id="stay-log"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Connections -->
+        <section class="view" data-view="connections">
+          <div class="page-head"><div><h1>Talk to Rudi anywhere.</h1><p>Link your chats to this account, and connect the devices in your home.</p></div></div>
+          <div class="connection-grid">
+            <article class="connection-card" data-channel="whatsapp">
+              <div class="channel-logo whatsapp">WA</div><div class="channel-title"><h2>WhatsApp</h2><span class="status" data-status>Not connected</span></div>
+              <p>Message Rudi from the number your household already uses.</p>
+              <div data-links></div>
+              <button class="primary full" data-connect="whatsapp">Connect WhatsApp</button>
+            </article>
+            <article class="connection-card" data-channel="telegram">
+              <div class="channel-logo telegram">TG</div><div class="channel-title"><h2>Telegram</h2><span class="status" data-status>Not connected</span></div>
+              <p>Link a private Telegram chat to your Rudi account.</p>
+              <div data-links></div>
+              <button class="primary full" data-connect="telegram">Connect Telegram</button>
+            </article>
+            <article class="connection-card">
+              <div class="channel-logo local">RL</div><div class="channel-title"><h2>Rudi Local</h2><span class="status" id="hub-status">Not paired</span></div>
+              <p>The hub in your home, next to Home Assistant. It dials out to Rudi, so nothing in your home is opened to the internet.</p>
+              <div class="connection-detail"><span>Home</span><strong id="hub-home">–</strong></div>
+              <div class="connection-detail"><span>Last seen</span><strong id="hub-seen">Never</strong></div>
+              <button class="secondary full" id="pair-hub">Pair a hub</button>
+            </article>
+            <article class="connection-card">
+              <div class="channel-logo tuya">SL</div><div class="channel-title"><h2>Smart Life</h2><span class="status" id="tuya-status">Not linked</span></div>
+              <p>Bring in Tuya Wi‑Fi switches and plugs you already control with the Smart Life app.</p>
+              <form class="inline-form" id="tuya-form"><input name="tuyaUid" placeholder="Smart Life user ID" maxlength="64" required /><button class="secondary">Link</button></form>
+              <p class="fine-print" id="tuya-note">Your installer gives you this ID when linking your Smart Life account.</p>
+            </article>
+          </div>
+          <div class="panel security-note"><span>⌾</span><div><h3>Your home, your permissions</h3><p>Connecting a chat never gives access to another home. Every message is matched to your account and home before anything happens, and doors, gates and alarms always ask you to confirm.</p></div></div>
+        </section>
+
+        <!-- Plan and credits -->
+        <section class="view" data-view="plan">
+          <div class="page-head"><div><h1>Your plan and credits.</h1><p>Simple commands are free. Credits are only used when Rudi has to think, like a loose request or a question about your home.</p></div></div>
+          <div class="billing-grid">
+            <article class="panel plan-panel">
+              <div class="panel-head"><div><p class="muted">Your plan</p><h2 id="plan-name">Pilot</h2></div><span class="status connected">Pilot</span></div>
+              <ul class="included">
+                <li id="plan-credits">Credits every month</li>
+                <li>Tuya Wi‑Fi and Zigbee control</li>
+                <li>WhatsApp and Telegram</li>
+                <li>Priority installer support during the pilot</li>
+              </ul>
+              <div class="notice"><strong>Pilot pricing</strong><p>We share pricing with every pilot home before anything is charged. Nothing renews without your say-so.</p></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><div><p class="muted">Credits left</p><h2 id="plan-balance">–</h2></div><span class="delta" id="plan-delta"></span></div>
+              <div class="large-meter"><i id="plan-meter" style="width:0%"></i></div>
+              <div class="usage-row"><span>Simple commands (free)</span><strong id="u-rules">0</strong></div>
+              <div class="usage-row"><span>Conversations with Rudi</span><strong id="u-ai">0</strong></div>
+              <div class="usage-row"><span>Credits used, 30 days</span><strong id="u-credits">0</strong></div>
+              <button class="secondary full more-credits" id="more-credits">Ask for more credits</button>
+              <p class="fine-print" id="more-credits-note">Your installer confirms the amount with you before anything is charged.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card"><button class="modal-close" aria-label="Close">×</button><div id="modal-body"></div></div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

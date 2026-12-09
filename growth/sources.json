@@ -1,0 +1,709 @@
+{
+  "_help": "Each group: segment (hosts|developers|partners), city, sites[] (a URL, or {url, name, personal, role, pages[]}), directories[] ({url, include, exclude, maxSites}: outbound business links on a list page). Only public business sites; never airbnb/booking/linkedin/instagram/github.",
+  "groups": [
+    {
+      "segment": "hosts",
+      "city": "Lagos",
+      "sites": [
+        "https://www.shortlethomes.net/",
+        "https://meridianluxe.com.ng/",
+        "https://gidistays.com/",
+        "https://lagosshortletapartments.com.ng/",
+        "https://truststayng.com/",
+        "https://heristays.com/",
+        "https://lekkishortlets.com/",
+        "https://lekkihaven.com/",
+        "https://lrbnb.ng/",
+        "https://getjoy.xyz/",
+        "https://rentalpropertymax360.com/",
+        "https://shortletspace.com.ng/",
+        "https://fskyhomes.com/",
+        "https://ekoshortlets.com/",
+        "https://lekkifootprint.com/",
+        "https://lekkilet.com/",
+        "https://kamparitours.com/",
+        "https://jostliving.com/",
+        "https://www.safarihills.app/",
+        "https://shortletstays.net/",
+        "https://cwlagos.com/",
+        "https://sigmabasevi.com/",
+        "https://luxuryshortlets.com/",
+        "https://plistbooking.com/",
+        "https://shortlethub.com/",
+        "https://gobook.ng/",
+        "https://shortrest.com.ng/",
+        "https://easyshortlet.com/",
+        "https://rentshortlet.com/",
+        "https://www.shortstayhomes.ng/",
+        "https://soulstay.co/",
+        "https://dwelns.com/",
+        "https://shortletlist.com/",
+        "https://krent.space/"
+      ]
+    },
+    {
+      "segment": "hosts",
+      "city": "Abuja",
+      "sites": [
+        "https://cabans.ng/",
+        "https://www.9jarooms.com/",
+        "https://jmartbookings.com/",
+        "https://monarchhomesandproperties.com/",
+        "https://mushrooms.ng/",
+        "https://neristay.com/",
+        "https://www.bluehavenresidence.com/",
+        "https://jmjglobalservices.com/",
+        "https://jupitaar.com/",
+        "https://fortroyalhomes.org/",
+        "https://acolba.lovable.app/"
+      ]
+    },
+    {
+      "segment": "hosts",
+      "city": "Port Harcourt",
+      "sites": [
+        "https://www.cityspacesandbookings.com/",
+        "https://www.shortletportharcourt.com/",
+        "https://shortlettingco.com/",
+        "https://thecharlesgateresidence.com/",
+        "https://www.astrohomes.net/"
+      ]
+    },
+    {
+      "segment": "partners",
+      "city": "Lagos",
+      "sites": [
+        "https://maxmigold.com/",
+        "https://sapphiremanagers.org/",
+        "https://westlinkfm.com/",
+        "https://edgefm.org/",
+        "https://www.tfmlconsultant.com/",
+        "https://cityglobalfm.com/",
+        "https://essentialfacilitymgt.com/",
+        "https://orakl-solutions.com/",
+        "https://ifs-ng.com/",
+        "https://profectusproperties.com/",
+        "https://www.dayspringproperty.com/",
+        "https://suacasang.com/",
+        "https://sigluxury.com/",
+        "https://www.luxforthomes.ng/",
+        "https://belmontenigeria.com/",
+        "https://whitecrestprimerealty.com/",
+        "https://martindokshomes.com/",
+        "https://jamescubittdevelopments.com/",
+        "https://www.corustartechnology.com/",
+        "https://daoselectricalnigeria.com/",
+        "https://mmtc.com.ng/",
+        "https://www.houseofluxuryservicelimited.com/",
+        "https://naijarepairman.com/",
+        "https://www.mastechelectricservices.com/",
+        "https://www.electricalpanel.com.ng/"
+      ]
+    },
+    {
+      "segment": "partners",
+      "city": "Abuja",
+      "sites": [
+        "https://ikonfacilities.com/",
+        "https://greenboxfacilities.com/",
+        "https://apdc.com.ng/"
+      ]
+    },
+    {
+      "segment": "developers",
+      "city": "Lagos",
+      "sites": [
+        {
+          "url": "https://ebenezerigbinoba.netlify.app/",
+          "name": "Ebenezer Igbinoba",
+          "personal": true
+        },
+        {
+          "url": "https://samuelsomoye.netlify.app/",
+          "name": "Samuel Somoye",
+          "personal": true
+        },
+        {
+          "url": "https://eoaboyeji.vercel.app/",
+          "name": "Aboyeji Emmanuel",
+          "personal": true
+        },
+        {
+          "url": "https://samuel-oluwasegun-portfolio.vercel.app/",
+          "name": "Samuel Oluwasegun",
+          "personal": true
+        },
+        {
+          "url": "https://www.idrisagboola.com/",
+          "name": "Idris Agboola",
+          "personal": true
+        },
+        {
+          "url": "https://devtunde.com/",
+          "name": "Dev Tunde",
+          "personal": true
+        },
+        {
+          "url": "https://calebs-portfolio.netlify.app/",
+          "name": "Caleb Kolawole",
+          "personal": true
+        },
+        {
+          "url": "https://cydercoder.netlify.app/",
+          "name": "Dosumu Michael",
+          "personal": true
+        },
+        {
+          "url": "https://potifolo-website.vercel.app/",
+          "name": "Idowu Elijah Oluwasegun",
+          "personal": true
+        },
+        "https://codeptech.com/",
+        "https://kopixxsoftware.com/",
+        "https://scalerdev.com/",
+        "https://maseevsoftware.net/",
+        "https://diimdevs.com/",
+        "https://www.kordahitechnologies.com/",
+        "https://muddyxdigital.com/",
+        "https://imtcomputer.net/",
+        "https://www.vokstechnologies.com.ng/",
+        "https://imperial.com.ng/",
+        "https://www.digitalbes.com/",
+        "https://nicrobit.com.ng/"
+      ]
+    },
+    {
+      "segment": "partners",
+      "city": "Lagos",
+      "directories": [
+        {
+          "url": "https://www.finelib.com/cities/lagos/business/real-estate/facility-managers",
+          "urls": [
+            "https://www.finelib.com/cities/lagos/business/real-estate/facility-managers/page-2"
+          ],
+          "mode": "listings",
+          "include": "finelib\\.com/listing/",
+          "scope": "[class*=cmpny-lstng]",
+          "maxSites": 40,
+          "notes": "Finelib directory listing "
+        },
+        {
+          "url": "https://www.finelib.com/cities/lagos/business/real-estate/real-estate-developers",
+          "urls": [
+            "https://www.finelib.com/cities/lagos/business/real-estate/real-estate-developers/page-2"
+          ],
+          "mode": "listings",
+          "include": "finelib\\.com/listing/",
+          "scope": "[class*=cmpny-lstng]",
+          "maxSites": 40,
+          "notes": "Finelib directory listing "
+        }
+      ]
+    },
+    {
+      "segment": "hosts",
+      "city": "Lagos",
+      "directories": [
+        {
+          "url": "https://www.finelib.com/cities/lagos/business/real-estate/real-estate-management",
+          "urls": [
+            "https://www.finelib.com/cities/lagos/business/real-estate/real-estate-management/page-2"
+          ],
+          "mode": "listings",
+          "include": "finelib\\.com/listing/",
+          "scope": "[class*=cmpny-lstng]",
+          "maxSites": 40,
+          "notes": "Finelib directory listing (property managers)"
+        },
+        {
+          "url": "https://www.finelib.com/cities/lagos/business/real-estate/apartment-leasing",
+          "urls": [
+            "https://www.finelib.com/cities/lagos/business/real-estate/apartment-leasing/page-2"
+          ],
+          "mode": "listings",
+          "include": "finelib\\.com/listing/",
+          "scope": "[class*=cmpny-lstng]",
+          "maxSites": 40,
+          "notes": "Finelib directory listing "
+        }
+      ]
+    },
+    {
+      "segment": "partners",
+      "city": "Abuja",
+      "directories": [
+        {
+          "url": "https://www.finelib.com/cities/abuja/business/real-estate/facility-managers",
+          "urls": [
+            "https://www.finelib.com/cities/abuja/business/real-estate/facility-managers/page-2"
+          ],
+          "mode": "listings",
+          "include": "finelib\\.com/listing/",
+          "scope": "[class*=cmpny-lstng]",
+          "maxSites": 40,
+          "notes": "Finelib directory listing "
+        },
+        {
+          "url": "https://www.finelib.com/cities/abuja/business/real-estate/real-estate-developers",
+          "urls": [
+            "https://www.finelib.com/cities/abuja/business/real-estate/real-estate-developers/page-2"
+          ],
+          "mode": "listings",
+          "include": "finelib\\.com/listing/",
+          "scope": "[class*=cmpny-lstng]",
+          "maxSites": 40,
+          "notes": "Finelib directory listing "
+        }
+      ]
+    },
+    {
+      "segment": "hosts",
+      "city": "Abuja",
+      "directories": [
+        {
+          "url": "https://www.finelib.com/cities/abuja/business/real-estate/real-estate-management",
+          "urls": [
+            "https://www.finelib.com/cities/abuja/business/real-estate/real-estate-management/page-2"
+          ],
+          "mode": "listings",
+          "include": "finelib\\.com/listing/",
+          "scope": "[class*=cmpny-lstng]",
+          "maxSites": 40,
+          "notes": "Finelib directory listing (property managers)"
+        },
+        {
+          "url": "https://www.finelib.com/cities/abuja/business/real-estate/apartment-leasing",
+          "urls": [
+            "https://www.finelib.com/cities/abuja/business/real-estate/apartment-leasing/page-2"
+          ],
+          "mode": "listings",
+          "include": "finelib\\.com/listing/",
+          "scope": "[class*=cmpny-lstng]",
+          "maxSites": 40,
+          "notes": "Finelib directory listing "
+        }
+      ]
+    },
+    {
+      "segment": "partners",
+      "city": "Port Harcourt",
+      "directories": [
+        {
+          "url": "https://www.finelib.com/cities/port-harcourt/business/real-estate/facility-managers",
+          "urls": [
+            "https://www.finelib.com/cities/port-harcourt/business/real-estate/facility-managers/page-2"
+          ],
+          "mode": "listings",
+          "include": "finelib\\.com/listing/",
+          "scope": "[class*=cmpny-lstng]",
+          "maxSites": 40,
+          "notes": "Finelib directory listing "
+        },
+        {
+          "url": "https://www.finelib.com/cities/port-harcourt/business/real-estate/real-estate-developers",
+          "urls": [
+            "https://www.finelib.com/cities/port-harcourt/business/real-estate/real-estate-developers/page-2"
+          ],
+          "mode": "listings",
+          "include": "finelib\\.com/listing/",
+          "scope": "[class*=cmpny-lstng]",
+          "maxSites": 40,
+          "notes": "Finelib directory listing "
+        }
+      ]
+    },
+    {
+      "segment": "hosts",
+      "city": "Port Harcourt",
+      "directories": [
+        {
+          "url": "https://www.finelib.com/cities/port-harcourt/business/real-estate/real-estate-management",
+          "urls": [
+            "https://www.finelib.com/cities/port-harcourt/business/real-estate/real-estate-management/page-2"
+          ],
+          "mode": "listings",
+          "include": "finelib\\.com/listing/",
+          "scope": "[class*=cmpny-lstng]",
+          "maxSites": 40,
+          "notes": "Finelib directory listing (property managers)"
+        },
+        {
+          "url": "https://www.finelib.com/cities/port-harcourt/business/real-estate/apartment-leasing",
+          "urls": [
+            "https://www.finelib.com/cities/port-harcourt/business/real-estate/apartment-leasing/page-2"
+          ],
+          "mode": "listings",
+          "include": "finelib\\.com/listing/",
+          "scope": "[class*=cmpny-lstng]",
+          "maxSites": 40,
+          "notes": "Finelib directory listing "
+        }
+      ]
+    },
+    {
+      "segment": "partners",
+      "city": "Nigeria",
+      "directories": [
+        {
+          "url": "https://connectciti.com/category/smart-home-installations",
+          "urls": [
+            "https://connectciti.com/category/smart-home-installations?p=2",
+            "https://connectciti.com/category/smart-home-installations?p=3",
+            "https://connectciti.com/category/smart-home-installations?p=4",
+            "https://connectciti.com/category/smart-home-installations?p=5"
+          ],
+          "mode": "listings",
+          "include": "connectciti\\.com/listing/",
+          "maxSites": 80,
+          "notes": "ConnectCiti directory listing"
+        },
+        {
+          "url": "https://connectciti.com/category/home-automation",
+          "urls": [
+            "https://connectciti.com/category/home-automation?p=2",
+            "https://connectciti.com/category/home-automation?p=3",
+            "https://connectciti.com/category/home-automation?p=4",
+            "https://connectciti.com/category/home-automation?p=5"
+          ],
+          "mode": "listings",
+          "include": "connectciti\\.com/listing/",
+          "maxSites": 80,
+          "notes": "ConnectCiti directory listing"
+        },
+        {
+          "url": "https://connectciti.com/category/electricians",
+          "urls": [
+            "https://connectciti.com/category/electricians?p=2",
+            "https://connectciti.com/category/electricians?p=3",
+            "https://connectciti.com/category/electricians?p=4",
+            "https://connectciti.com/category/electricians?p=5"
+          ],
+          "mode": "listings",
+          "include": "connectciti\\.com/listing/",
+          "maxSites": 80,
+          "notes": "ConnectCiti directory listing"
+        },
+        {
+          "url": "https://connectciti.com/category/electrical-service",
+          "urls": [
+            "https://connectciti.com/category/electrical-service?p=2",
+            "https://connectciti.com/category/electrical-service?p=3",
+            "https://connectciti.com/category/electrical-service?p=4",
+            "https://connectciti.com/category/electrical-service?p=5"
+          ],
+          "mode": "listings",
+          "include": "connectciti\\.com/listing/",
+          "maxSites": 80,
+          "notes": "ConnectCiti directory listing"
+        },
+        {
+          "url": "https://connectciti.com/category/property-management",
+          "urls": [
+            "https://connectciti.com/category/property-management?p=2",
+            "https://connectciti.com/category/property-management?p=3",
+            "https://connectciti.com/category/property-management?p=4",
+            "https://connectciti.com/category/property-management?p=5"
+          ],
+          "mode": "listings",
+          "include": "connectciti\\.com/listing/",
+          "maxSites": 80,
+          "notes": "ConnectCiti directory listing"
+        },
+        {
+          "url": "https://connectciti.com/category/real-estate-company",
+          "urls": [
+            "https://connectciti.com/category/real-estate-company?p=2",
+            "https://connectciti.com/category/real-estate-company?p=3",
+            "https://connectciti.com/category/real-estate-company?p=4",
+            "https://connectciti.com/category/real-estate-company?p=5"
+          ],
+          "mode": "listings",
+          "include": "connectciti\\.com/listing/",
+          "maxSites": 80,
+          "notes": "ConnectCiti directory listing"
+        }
+      ]
+    },
+    {
+      "segment": "hosts",
+      "city": "Nigeria",
+      "directories": [
+        {
+          "url": "https://connectciti.com/category/apartment",
+          "urls": [
+            "https://connectciti.com/category/apartment?p=2",
+            "https://connectciti.com/category/apartment?p=3"
+          ],
+          "mode": "listings",
+          "include": "connectciti\\.com/listing/",
+          "maxSites": 40,
+          "notes": "ConnectCiti directory listing (apartments)"
+        },
+        {
+          "url": "https://connectciti.com/category/property-management",
+          "urls": [
+            "https://connectciti.com/category/property-management?p=2",
+            "https://connectciti.com/category/property-management?p=3"
+          ],
+          "mode": "listings",
+          "include": "connectciti\\.com/listing/",
+          "maxSites": 40,
+          "notes": "ConnectCiti directory listing (apartments)"
+        }
+      ]
+    },
+    {
+      "segment": "developers",
+      "city": "Nigeria",
+      "directories": [
+        {
+          "url": "https://connectciti.com/category/software-development",
+          "urls": [
+            "https://connectciti.com/category/software-development?p=2",
+            "https://connectciti.com/category/software-development?p=3",
+            "https://connectciti.com/category/software-development?p=4"
+          ],
+          "mode": "listings",
+          "include": "connectciti\\.com/listing/",
+          "maxSites": 60,
+          "notes": "ConnectCiti directory listing"
+        },
+        {
+          "url": "https://connectciti.com/category/software-company",
+          "urls": [
+            "https://connectciti.com/category/software-company?p=2",
+            "https://connectciti.com/category/software-company?p=3",
+            "https://connectciti.com/category/software-company?p=4"
+          ],
+          "mode": "listings",
+          "include": "connectciti\\.com/listing/",
+          "maxSites": 60,
+          "notes": "ConnectCiti directory listing"
+        },
+        {
+          "url": "https://connectciti.com/category/web-dev",
+          "urls": [
+            "https://connectciti.com/category/web-dev?p=2",
+            "https://connectciti.com/category/web-dev?p=3",
+            "https://connectciti.com/category/web-dev?p=4"
+          ],
+          "mode": "listings",
+          "include": "connectciti\\.com/listing/",
+          "maxSites": 60,
+          "notes": "ConnectCiti directory listing"
+        }
+      ]
+    },
+    {
+      "segment": "hosts",
+      "city": "Lagos",
+      "sites": [
+        "https://www.preciousapartments.com/",
+        "https://nimbusnookapartments.com/",
+        "https://lodgeandloft.ng/",
+        "https://safarihills.site/",
+        "https://hotels.ng/"
+      ]
+    },
+    {
+      "segment": "hosts",
+      "city": "Abuja",
+      "sites": [
+        "https://www.abujaproperties.com/",
+        "https://propertyfind.ng/"
+      ]
+    },
+    {
+      "segment": "hosts",
+      "city": "Port Harcourt",
+      "sites": [
+        "https://darntl.com/",
+        "https://rentals.astrohomes.net/"
+      ]
+    },
+    {
+      "segment": "partners",
+      "city": "Nigeria",
+      "sites": [
+        "https://www.hausba.com/",
+        "https://sentinelng.com/",
+        "https://www.lhousesolution.com/",
+        "https://goldweatherltd.com/",
+        "https://patobesmarthomes.com/",
+        "https://reliablesmarthomes.com.ng/"
+      ]
+    },
+    {
+      "segment": "hosts",
+      "country": "South Africa",
+      "city": "Cape Town",
+      "sites": [
+        "https://www.smartrenting.co.za/",
+        "https://prospr.management/",
+        "https://up-host.co.za/",
+        "https://www.cosistay.co.za/",
+        "https://ctha.co.za/",
+        "https://agency.capeholidays.info/",
+        "https://www.airmanage.co.za/",
+        "https://www.hostagents.co.za/",
+        "https://www.lastay.co.za/",
+        "https://www.cohost.co.za/",
+        "https://kinesisstay.co.za/",
+        "https://www.houtenhavens.co.za/",
+        "https://www.propr.co.za/"
+      ]
+    },
+    {
+      "segment": "hosts",
+      "country": "South Africa",
+      "city": "South Africa",
+      "sites": [
+        "https://www.mafadiair.co.za/",
+        "https://airbnbmanagement.co.za/",
+        "https://www.airhost.co.za/"
+      ]
+    },
+    {
+      "segment": "hosts",
+      "country": "Ghana",
+      "city": "Accra",
+      "sites": [
+        "https://axissuites.com/",
+        "https://apartments.com.gh/",
+        "https://www.thewawagroup.com/",
+        "https://shortrentalsghana.com/",
+        "https://vaal.com.gh/",
+        "https://villasharks.com/",
+        "https://avenueghana.com/",
+        "https://hhrpm.com/",
+        "https://ankobraproperties.com/"
+      ]
+    },
+    {
+      "segment": "hosts",
+      "country": "Ghana",
+      "city": "Kumasi",
+      "sites": [
+        "https://www.goodlinkestateagency.com/"
+      ]
+    },
+    {
+      "segment": "hosts",
+      "country": "Rwanda",
+      "city": "Kigali",
+      "sites": [
+        "https://www.kigalifurnishedapartments.com/",
+        "https://plutproperties.com/",
+        "https://urban-rwanda.com/",
+        "https://kigaliapartments.com/",
+        "https://simbadiaspora.rw/",
+        "https://habariafrica.com/",
+        "https://www.kariburwanda.com/"
+      ]
+    },
+    {
+      "segment": "partners",
+      "country": "Ghana",
+      "city": "Accra",
+      "sites": [
+        "https://smarthome.com.gh/",
+        "https://www.bambismarthomes.com/",
+        "https://www.sbs-ghana.com/",
+        "https://techengysolutions.com/",
+        "https://asanteautomation.com/",
+        "https://safetyhubghana.com/",
+        "https://www.facilitypro.com.gh/",
+        "https://facilitymasters.org/",
+        "https://www.jukaroltd.com/",
+        "https://www.akkakappaghana.com/"
+      ]
+    },
+    {
+      "segment": "partners",
+      "country": "South Africa",
+      "city": "South Africa",
+      "sites": [
+        "https://www.intellohome.co.za/",
+        "https://www.integratedhomes.co.za/",
+        "https://smarthomeautomationsystems.co.za/",
+        "https://www.digital21.co.za/"
+      ]
+    },
+    {
+      "segment": "partners",
+      "country": "Rwanda",
+      "city": "Kigali",
+      "sites": [
+        "https://www.karlanengineering.com/",
+        "https://ees4x4ltd.com/",
+        "https://www.sunenergyltd.com/",
+        "https://www.gle.solar/",
+        "https://www.elv.rw/"
+      ]
+    },
+    {
+      "segment": "developers",
+      "country": "Ghana",
+      "city": "Accra",
+      "sites": [
+        "https://utsdevelopers.com/"
+      ]
+    },
+    {
+      "segment": "developers",
+      "country": "South Africa",
+      "city": "South Africa",
+      "sites": [
+        "https://www.smudge.co.za/",
+        "https://spit-tech.com/"
+      ]
+    },
+    {
+      "segment": "partners",
+      "country": "Ghana",
+      "city": "Accra",
+      "directories": [
+        {
+          "url": "https://www.ghanayello.com/category/facilities_management/city:Accra",
+          "urls": [
+            "https://www.ghanayello.com/category/facilities_management/2/city:Accra"
+          ],
+          "mode": "listings",
+          "include": "ghanayello\\.com/company/",
+          "scope": ".cmp_details",
+          "maxSites": 40,
+          "notes": "Ghana Yello directory listing"
+        },
+        {
+          "url": "https://www.ghanayello.com/category/property_development/city:Accra",
+          "urls": [
+            "https://www.ghanayello.com/category/property_development/2/city:Accra"
+          ],
+          "mode": "listings",
+          "include": "ghanayello\\.com/company/",
+          "scope": ".cmp_details",
+          "maxSites": 40,
+          "notes": "Ghana Yello directory listing"
+        }
+      ]
+    },
+    {
+      "segment": "hosts",
+      "country": "Ghana",
+      "city": "Accra",
+      "directories": [
+        {
+          "url": "https://www.ghanayello.com/category/Property_management/city:Accra",
+          "urls": [
+            "https://www.ghanayello.com/category/Property_management/2/city:Accra"
+          ],
+          "mode": "listings",
+          "include": "ghanayello\\.com/company/",
+          "scope": ".cmp_details",
+          "maxSites": 40,
+          "notes": "Ghana Yello directory listing"
+        }
+      ]
+    }
+  ]
+}

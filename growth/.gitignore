@@ -1,0 +1,8 @@
+node_modules
+leads.csv
+leads.json
+leads-*.csv
+leads-*.json
+cache/
+.env*
+state/

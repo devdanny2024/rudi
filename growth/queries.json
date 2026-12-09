@@ -1,0 +1,22 @@
+{
+  "_help": "Rotation for the daily job. Each run takes the next units. Country order gives Nigeria 40% and the other three 20% each; segments favour hosts. Queries rotate per unit; {city} and {country} are filled in.",
+  "countryOrder": ["Nigeria", "Ghana", "South Africa", "Rwanda", "Nigeria"],
+  "cities": {
+    "Nigeria": ["Lagos", "Abuja", "Port Harcourt"],
+    "Ghana": ["Accra", "Kumasi"],
+    "Rwanda": ["Kigali"],
+    "South Africa": ["Cape Town", "Johannesburg", "Durban"]
+  },
+  "segmentOrder": ["hosts", "partners", "hosts", "developers"],
+  "tlds": { "Nigeria": [".ng", ".com.ng"], "Ghana": [".gh", ".com.gh"], "Rwanda": [".rw", ".co.rw"], "South Africa": [".co.za", ".za"] },
+  "keywords": {
+    "hosts": ["shortlet", "short-let", "serviced-apartments", "apartments", "airbnb-management", "short-term-rental", "holiday-rentals", "stays"],
+    "partners": ["smart-home", "home-automation", "facility-management", "electrical", "developers", "properties"],
+    "developers": ["software", "developer", "portfolio", "tech", "digital"]
+  },
+  "queries": {
+    "hosts": ["shortlet apartments {city} contact", "serviced apartments {city} book direct", "Airbnb property management {city}", "short term rental management company {city}", "furnished apartments {city} short stay company", "{city} luxury shortlets official website"],
+    "partners": ["smart home installation {city}", "home automation company {city} contact", "facility management company {city}", "electrical contractor {city} contact us", "real estate developer {city} contact", "property management company {city}"],
+    "developers": ["software developer portfolio {city} contact me", "software company {city} contact us", "IoT developers {city}", "freelance web developer {city} email", "mobile app development company {city}"]
+  }
+}

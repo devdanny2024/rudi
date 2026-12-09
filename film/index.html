@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rudi unveil</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { display: grid; place-items: center; }
+  #out { width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; display: block; }
+  #gl { position: absolute; left: -99999px; }
+  #bar { position: fixed; left: 0; bottom: 0; height: 3px; background: #B9FF45; width: 0; }
+  body.render #bar { display: none; }
+</style>
+</head>
+<body>
+<canvas id="out" width="1920" height="1080"></canvas>
+<div id="bar"></div>
+<script src="three.min.js"></script>
+<script src="unveil.js"></script>
+</body>
+</html>

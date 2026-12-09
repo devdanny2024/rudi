@@ -1,0 +1,13 @@
+
+# Rudi API (native PM2 on the host: 4460). Added by platform-api/deploy/caddy-add-rudi.sh.
+# WebSockets (/hub/connect for Rudi Local hubs) pass through reverse_proxy as is.
+rudi-api.167-233-26-153.sslip.io {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	request_body {
+		max_size 1MB
+	}
+	reverse_proxy 172.18.0.1:4460 {
+		header_up X-Forwarded-Proto {scheme}
+	}
+}

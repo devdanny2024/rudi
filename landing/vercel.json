@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    { "source": "/app", "destination": "/app/", "permanent": true }
+  ],
+  "rewrites": [
+    {
+      "source": "/app/",
+      "destination": "https://rudi-home-console.vercel.app/index.html"
+    },
+    {
+      "source": "/app/:path*",
+      "destination": "https://rudi-home-console.vercel.app/:path*"
+    }
+  ]
+}

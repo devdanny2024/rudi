@@ -1,0 +1,9 @@
+{
+  "name": "rudi-landing",
+  "private": true,
+  "type": "module",
+  "scripts": {},
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}
